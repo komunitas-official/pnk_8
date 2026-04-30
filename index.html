@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PNK v2.3 | Perlindungan Nusantara Komunitas</title>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+  :root {
+    --cyan: #00f0ff;
+    --blue: #0080ff;
+    --light-blue: #40a0ff;
+    --purple: #b300ff;
+    --gold: #ffd700;
+    --dark: #000510;
+    --glow-cyan: 0 0 10px var(--cyan), 0 0 20px var(--cyan);
+    --glow-blue: 0 0 10px var(--blue), 0 0 20px var(--blue);
+    --glow-light-blue: 0 0 10px var(--light-blue), 0 0 20px var(--light-blue);
+    --glow-purple: 0 0 10px var(--purple), 0 0 20px var(--purple);
+    --glow-gold: 0 0 10px var(--gold), 0 0 20px var(--gold);
+  }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  #space { position: fixed; width: 100%; height: 100%; z-index: 0; }
+ .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 3s infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+ .nebula { position: fixed; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,128,255,0.12), transparent 70%); border-radius: 50%; filter: blur(80px); animation: float 25s infinite alternate; z-index: 0; }
+ .nebula1 { top: -10%; left: -10%; }
+ .nebula2 { bottom: -10%; right: -10%; background: radial-gradient(circle, rgba(0,240,255,0.12), transparent 70%); }
+  @keyframes float { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(60px, 60px) rotate(180deg); } }
+
+ .page { display: none; position: relative; z-index: 2; min-height: 100vh; padding: 20px; animation: fadeIn 0.5s; }
+ .page.active { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+ .logo-container { position: relative; width: 240px; height: 240px; margin: 20px auto 30px; animation: hologram 4s ease-in-out infinite; }
+  @keyframes hologram { 0%, 100% { filter: brightness(1) drop-shadow(0 0 20px rgba(0,128,255,0.5)); } 50% { filter: brightness(1.4) drop-shadow(0 0 40px rgba(0,128,255,0.8)); } }
+
+ .orbit { position: absolute; top: 50%; left: 50%; border: 2px solid; border-radius: 50%; transform: translate(-50%, -50%); }
+ .orbit1 { width: 220px; height: 90px; border-color: var(--light-blue); box-shadow: var(--glow-light-blue); animation: rotate 4s linear infinite; }
+ .orbit2 { width: 90px; height: 220px; border-color: var(--cyan); box-shadow: var(--glow-cyan); animation: rotate 3s linear infinite reverse; }
+ .orbit3 { width: 180px; height: 180px; border-color: var(--purple); box-shadow: var(--glow-purple); animation: rotate 5s linear infinite; transform: translate(-50%, -50%) rotateX(60deg) rotateY(20deg); }
+  @keyframes rotate { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+ .logo-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Orbitron', sans-serif; font-size: 3rem; font-weight: 900; color: #fff; text-shadow: 0 0 15px #fff, 0 0 30px var(--blue); letter-spacing: 8px; }
+ .subtitle { font-family: 'Orbitron', sans-serif; text-align: center; color: var(--cyan); text-shadow: var(--glow-cyan); margin-bottom: 20px; font-size: 0.9rem; letter-spacing: 3px; }
+
+ .btn-3d { background: linear-gradient(145deg, #001a2e, #002952); border: 1px solid var(--cyan); color: var(--cyan); padding: 14px 28px; font-family: 'Orbitron', sans-serif; font-size: 1rem; cursor: pointer; position: relative; box-shadow: 0 6px 0 #004466, 0 8px 15px rgba(0, 240, 255, 0.3); transition: all 0.1s; margin: 10px; min-width: 200px; text-transform: uppercase; }
+ .btn-3d:active { box-shadow: 0 2px 0 #004466, 0 4px 8px rgba(0, 240, 255, 0.3); transform: translateY(4px); }
+ .btn-3d:hover { background: linear-gradient(145deg, #002952, #003d73); text-shadow: var(--glow-cyan); }
+
+  .btn-gold { background: linear-gradient(145deg, #2e2a00, #524600); border: 1px solid var(--gold); color: var(--gold); box-shadow: 0 6px 0 #665500, 0 8px 15px rgba(255, 215, 0, 0.3); }
+  .btn-gold:hover { background: linear-gradient(145deg, #524600, #736200); text-shadow: var(--glow-gold); }
+  .btn-gold:active { box-shadow: 0 2px 0 #665500, 0 4px 8px rgba(255, 215, 0, 0.3); }
+
+ .form-box { background: rgba(0, 20, 40, 0.85); border: 1px solid var(--cyan); box-shadow: var(--glow-cyan); padding: 30px; width: 90%; max-width: 500px; backdrop-filter: blur(15px); }
+ .input-group { margin-bottom: 15px; }
+ .input-group label { display: block; color: var(--cyan); margin-bottom: 5px; font-size: 0.8rem; text-transform: uppercase; }
+ .input-group input,.input-group select,.input-group textarea { width: 100%; background: rgba(0, 0, 0, 0.6); border: 1px solid var(--blue); color: #fff; padding: 10px; font-family: 'Share Tech Mono', monospace; }
+ .input-group input:focus,.input-group select:focus,.input-group textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 10px rgba(0, 240, 255, 0.5); }
+
+  h1 { font-family: 'Orbitron', sans-serif; color: var(--cyan); text-shadow: var(--glow-cyan); margin-bottom: 20px; text-align: center; letter-spacing: 2px; }
+
+  #transition { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--dark); z-index: 999; display: none; justify-content: center; align-items: center; flex-direction: column; }
+  #transition.active { display: flex; animation: transitionIn 0.3s forwards; }
+  #transition .logo-container { transform: scale(0); animation: logoZoomIn 0.8s forwards; }
+  #transition .loading-text { color: var(--cyan); font-family: 'Orbitron', sans-serif; margin-top: 40px; text-shadow: var(--glow-cyan); opacity: 0; animation: textFadeIn 0.5s 0.4s forwards; }
+  @keyframes transitionIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes logoZoomIn { 0% { transform: scale(0) rotate(-180deg); opacity: 0; } 60% { transform: scale(1.3) rotate(20deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes textFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: rgba(0, 20, 40, 0.95); border: 1px solid var(--cyan); box-shadow: var(--glow-cyan); padding: 15px 25px; color: var(--cyan); z-index: 1000; opacity: 0; transition: all 0.3s; }
+  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+ .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; width: 90%; max-width: 1000px; margin-top: 20px; }
+ .card { background: rgba(0, 20, 40, 0.8); border: 1px solid var(--blue); padding: 25px; text-align: center; transition: 0.3s; }
+ .card:hover { border-color: var(--cyan); box-shadow: var(--glow-cyan); transform: translateY(-5px); }
+ .card h3 { color: var(--cyan); font-family: 'Orbitron', sans-serif; margin-bottom: 15px; }
+
+  .card-vip { background: linear-gradient(145deg, rgba(80,60,0,0.8), rgba(40,30,0,0.8)); border: 2px solid var(--gold); box-shadow: 0 0 20px rgba(255,215,0,0.4); grid-column: 1 / -1; }
+  .card-vip:hover { border-color: var(--gold); box-shadow: var(--glow-gold); }
+  .card-vip h3 { color: var(--gold); text-shadow: var(--glow-gold); }
+
+  #vip-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1001; display: none; justify-content: center; align-items: center; backdrop-filter: blur(10px); }
+  #vip-card { width: 90%; max-width: 450px; background: linear-gradient(145deg, #001a2e, #002952); border: 2px solid var(--gold); box-shadow: 0 0 30px rgba(255,215,0,0.6), inset 0 0 20px rgba(0,128,255,0.3); padding: 30px; position: relative; transform: scale(0); animation: cardZoom 0.5s forwards; }
+  @keyframes cardZoom { from { transform: scale(0) rotate(-180deg); opacity: 0; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+
+  #audio-control { position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: rgba(0,20,40,0.9); border: 1px solid var(--cyan); padding: 12px; border-radius: 50%; cursor: pointer; box-shadow: var(--glow-cyan); transition: 0.3s; }
+  #audio-control:hover { transform: scale(1.1); box-shadow: 0 0 25px var(--cyan); }
+
+  @media (max-width: 600px) {
+   .logo-container { width: 180px; height: 180px; }
+   .orbit1 { width: 160px; height: 65px; }
+   .orbit2 { width: 65px; height: 160px; }
+   .orbit3 { width: 130px; height: 130px; }
+   .logo-text { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+  <audio id="space-audio" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2b3b7b8a5e.mp3?filename=space-ambient-115913.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="audio-control" onclick="toggleAudio()">
+    <span id="audio-icon" style="font-size: 1.2rem;">🔊</span>
+  </div>
+
+  <div id="space"></div>
+  <div class="nebula nebula1"></div>
+  <div class="nebula nebula2"></div>
+
+  <div id="transition">
+    <div class="logo-container">
+      <div class="orbit orbit1"></div>
+      <div class="orbit orbit2"></div>
+      <div class="orbit orbit3"></div>
+      <div class="logo-text">PNK</div>
+    </div>
+    <div class="loading-text" id="loading-text">INITIALIZING SYSTEM...</div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="vip-modal">
+    <div id="vip-card">
+      <div style="text-align: right; margin-bottom: 10px;">
+        <span onclick="closeVIPCard()" style="color: var(--gold); cursor: pointer; font-size: 1.5rem;">✕</span>
+      </div>
+      
+      <div class="logo-container" style="width: 120px; height: 120px; margin: 0 auto 20px;">
+        <div class="orbit orbit1"></div>
+        <div class="orbit orbit2"></div>
+        <div class="orbit orbit3"></div>
+        <div class="logo-text" style="font-size: 1.5rem;">PNK</div>
+      </div>
+
+      <h2 style="color: var(--gold); text-align: center; font-family: 'Orbitron'; text-shadow: var(--glow-gold); margin-bottom: 20px; letter-spacing: 3px;">VIP MEMBER</h2>
+      
+      <div style="border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 15px 0; margin: 15px 0;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span style="color: var(--cyan);">NAMA:</span>
+          <span id="vip-nama" style="color: #fff;">[ISI FORM DULU]</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span style="color: var(--cyan);">ID PNK:</span>
+          <span id="vip-id" style="color: var(--gold);">PNK-0000</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span style="color: var(--cyan);">STATUS:</span>
+          <span style="color: #0f0;">ACTIVE ✓</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--cyan);">RANK:</span>
+          <span style="color: var(--gold);">NUSANTARA GUARD</span>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 20px; font-size: 0.7rem; color: var(--cyan);">
+        PERLINDUNGAN NUSANTARA KOMUNITAS<br>
+        <span style="color: #666;">Verified by Neural AI System</span>
+      </div>
+
+      <div style="position: absolute; top: 10px; left: 10px; width: 20px; height: 20px; border-left: 2px solid var(--gold); border-top: 2px solid var(--gold);"></div>
+      <div style="position: absolute; bottom: 10px; right: 10px; width: 20px; height: 20px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);"></div>
+
+      <button class="btn-3d btn-gold" onclick="downloadVIPCard()" style="width: 100%; margin-top: 20px;">DOWNLOAD KARTU</button>
+    </div>
+  </div>
+
+  <div class="page active" id="page-login">
+    <div class="logo-container">
+      <div class="orbit orbit1"></div>
+      <div class="orbit orbit2"></div>
+      <div class="orbit orbit3"></div>
+      <div class="logo-text">PNK</div>
+    </div>
+    <div class="subtitle">PERLINDUNGAN NUSANTARA KOMUNITAS</div>
+    
+    <div class="form-box">
+      <h1>ACCESS PORTAL</h1>
+      <div class="input-group">
+        <label>USERNAME</label>
+        <input type="text" id="username" placeholder="Username bebas">
+      </div>
+      <div class="input-group">
+        <label>PASSWORD</label>
+        <input type="password" id="password" placeholder="Password bebas">
+      </div>
+      <button class="btn-3d" onclick="goToPage('page-intro', 'LOADING USER DATA...')">MASUK</button>
+    </div>
+  </div>
+
+  <div class="page" id="page-intro">
+    <h1>PNK REGISTRATION</h1>
+    <div class="form-box">
+      <div class="input-group">
+        <label>NAMA LENGKAP</label>
+        <input type="text" id="nama">
+      </div>
+      <div class="input-group">
+        <label>UMUR</label>
+        <input type="number" id="umur">
+      </div>
+      <div class="input-group">
+        <label>TANGGAL LAHIR</label>
+        <input type="date" id="tgl_lahir">
+      </div>
+      <div class="input-group">
+        <label>JENIS KELAMIN</label>
+        <select id="gender">
+          <option value="">Pilih</option>
+          <option value="Laki-laki">Laki-laki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>AKUN TIKTOK</label>
+        <input type="text" id="tiktok" placeholder="@username">
+      </div>
+      <div class="input-group">
+        <label>ASAL DARI</label>
+        <input type="text" id="asal" placeholder="Kota/Provinsi">
+      </div>
+      <div class="input-group">
+        <label>ALASAN BERGABUNG</label>
+        <textarea id="alasan" rows="3" placeholder="Ceritakan alasan kamu bergabung..."></textarea>
+      </div>
+      <button class="btn-3d" onclick="submitIntro()">LANJUT KE KOMUNITAS</button>
+    </div>
+  </div>
+
+  <div class="page" id="page-komunitas">
+    <h1>PILIH JALUR PNK</h1>
+    <div class="subtitle">Bergabung dengan jaringan Perlindungan Nusantara</div>
+    
+    <div class="grid-4">
+      <div class="card">
+        <h3>KOMUNITAS 1</h3>
+        <p>Grup WhatsApp Utama</p>
+        <button class="btn-3d" onclick="openLink('https://chat.whatsapp.com/KJQGOzP9OazAF3MbyUFx65')">JOIN WA</button>
+      </div>
+      
+      <div class="card">
+        <h3>KOMUNITAS 2</h3>
+        <p>Grup WhatsApp Bisnis</p>
+        <button class="btn-3d" onclick="openLink('https://chat.whatsapp.com/L0tUvAFxcw75l6oasLUjHL')">JOIN WA BISNIS</button>
+      </div>
+      
+      <div class="card">
+        <h3>SALURAN WA</h3>
+        <p>Channel Info PNK</p>
+        <button class="btn-3d" onclick="openLink('https://whatsapp.com/channel/0029VbCSJzPISTkPirtPBx1O')">MASUK CHANNEL</button>
+      </div>
+      
+      <div class="card">
+        <h3>TIKTOK OWNER</h3>
+        <p>@satriaofficial170</p>
+        <button class="btn-3d" onclick="openLink('https://www.tiktok.com/@satriaofficial170?_r=1&_t=ZS-95xEYRu2crA')">FOLLOW TIKTOK</button>
+      </div>
+
+      <div class="card card-vip">
+        <h3>⭐ KARTU ANGGOTA VIP</h3>
+        <p>Akses khusus anggota terverifikasi PNK</p>
+        <button class="btn-3d btn-gold" onclick="showVIPCard()">LIHAT KARTU VIP</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function createStars() {
+    const space = document.getElementById('space');
+    for(let i = 0; i < 200; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.width = Math.random() * 3 + 'px';
+      star.style.height = star.style.width;
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      space.appendChild(star);
+    }
+  }
+
+  function showTransition(text, callback) {
+    const transition = document.getElementById('transition');
+    const loadingText = document.getElementById('loading-text');
+    loadingText.textContent = text || 'INITIALIZING SYSTEM...';
+    transition.classList.add('active');
+    setTimeout(() => {
+      transition.classList.remove('active');
+      if(callback) callback();
+    }, 1300);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  function goToPage(pageId, loadText) {
+    showTransition(loadText, () => {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    });
+  }
+
+  function submitIntro() {
+    const nama = document.getElementById('nama').value;
+    if(!nama) {
+      showToast('[ERROR] Nama lengkap harus diisi!');
+      return;
+    }
+    showToast(`[SUCCESS] Selamat datang ${nama} di PNK!`);
+    setTimeout(() => goToPage('page-komunitas', 'LOADING KOMUNITAS...'), 800);
+  }
+
+  function openLink(url) {
+    showToast('[REDIRECTING] Membuka link...');
+    setTimeout(() => {
+      window.open(url, '_blank');
+    }, 800);
+  }
+
+  function showVIPCard() {
+    const nama = document.getElementById('nama').value || 'GUEST';
+    const vipModal = document.getElementById('vip-modal');
+    document.getElementById('vip-nama').textContent = nama.toUpperCase();
+    let idNum = 0;
+    for(let i = 0; i < nama.length; i++) {
+      idNum += nama.charCodeAt(i);
+    }
+    document.getElementById('vip-id').textContent = 'PNK-' + String(idNum).padStart(4, '0');
+    vipModal.style.display = 'flex';
+    showToast('[VIP] Kartu Anggota Aktif');
+  }
+
+  function closeVIPCard() {
+    document.getElementById('vip-modal').style.display = 'none';
+  }
+
+  function downloadVIPCard() {
+    const card = document.getElementById('vip-card');
+    showToast('[DOWNLOAD] Membuat gambar...');
+    html2canvas(card, {
+      backgroundColor: '#000510',
+      scale: 2,
+      logging: false
+    }).then(canvas => {
+      const link = document.createElement('a');
+      const nama = document.getElementById('nama').value || 'GUEST';
+      link.download = `PNK_VIP_${nama.replace(/\s/g, '_')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('[SUCCESS] Kartu berhasil di-download!');
+    });
+  }
+
+  // SPACE AMBIENT AUDIO
+  let audioPlaying = false;
+  const spaceAudio = document.getElementById('space-audio');
+  spaceAudio.volume = 0.3;
+
+  function toggleAudio() {
+    const icon = document.getElementById('audio-icon');
+    if (audioPlaying) {
+      spaceAudio.pause();
+      icon.textContent = '🔇';
+      showToast('[AUDIO] Suara dimatikan');
+    } else {
+      spaceAudio.play().catch(e => {
+        showToast(' Klik dulu buat nyalain audio');
+      });
+      icon.textContent = '🔊';
+      showToast('[AUDIO] Suara luar angkasa aktif');
+    }
+    audioPlaying = !audioPlaying;
+  }
+
+  document.addEventListener('click', function initAudio() {
+    if (!audioPlaying) {
+      spaceAudio.play().then(() => {
+        audioPlaying = true;
+        document.getElementById('audio-icon').textContent = '🔊';
+      }).catch(e => {});
+    }
+    document.removeEventListener('click', initAudio);
+  }, { once: true });
+
+  window.onload = () => {
+    createStars();
+  }
+</script>
+</body>
+</html>
